@@ -1,0 +1,110 @@
+:root {
+  --bg: #fff;
+  --fg: #000;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #000;
+  --fg: #fff;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 5rem 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Roboto, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Central column, left-aligned text */
+main,
+footer {
+  width: 75%;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+}
+
+ul {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  /* lines the first icon up with the text edge */
+  margin-left: -10px;
+  list-style: none;
+}
+
+/* 44px tap targets for touch screens */
+a,
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  border-radius: 8px;
+  transition: opacity 0.15s;
+}
+
+a:hover,
+button:hover {
+  opacity: 0.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--fg);
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+}
+
+button {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Show the theme the button switches to */
+:root[data-theme='dark'] .moon,
+:root[data-theme='light'] .sun {
+  display: none;
+}
+
+footer {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
